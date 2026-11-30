@@ -271,10 +271,34 @@ const deleteApplication = async (
 };
 // DELETE
 
+// DELETE (CLEAR APPLICATIONS)
+const clearApplications = async (req: AuthenticatedRequest, res: Response) => {
+  const userId = req.userId;
+  try {
+    const result = await pool.query(
+      "DELETE FROM applications WHERE user_id = $1",
+      [userId],
+    );
+
+    return res.status(200).json({
+      status: "OK",
+      deleted: result.rowCount,
+    });
+  } catch (error) {
+    console.error(error);
+    return res.status(500).json({
+      status: "FAILED",
+      message: "Unable to delete application",
+    });
+  }
+};
+// DELETE (CLEAR APPLICATIONS)
+
 export {
   getApplications,
   getApplicationById,
   createApplication,
   updateApplication,
   deleteApplication,
+  clearApplications,
 };
