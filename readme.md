@@ -12,7 +12,7 @@ https://jobtrackly.app
 
 Backend API:
 
-https://job-tracker-backend-g3o7.onrender.com
+https://api.jobtrackly.app
 
 Health check:
 
@@ -271,7 +271,7 @@ The JobTrackly frontend contains the React user interface for the application.
 
 Live app:
 
-https://jobtrackly.netlify.app
+https://jobtrackly.app
 
 ## Author
 
