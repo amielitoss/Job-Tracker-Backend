@@ -7,12 +7,16 @@ import helmet from "helmet";
 
 const app = express();
 
+app.set("trust proxy", 1);
+
 app.use(helmet());
 
-app.use(cors({
-  origin: process.env.FRONTEND_URL,
-  credentials: true,
-}));
+app.use(
+  cors({
+    origin: process.env.FRONTEND_URL,
+    credentials: true,
+  }),
+);
 
 app.use(express.json());
 
@@ -26,8 +30,8 @@ app.get("/api/health", (req, res) => {
   res.json({ status: "OK", message: "JobTrackly API is running" });
 });
 
+const PORT = process.env.PORT || 5000;
 
-
-app.listen(5000, () => {
-  console.log("server listening to port 5000..");
+app.listen(PORT, () => {
+  console.log(`server listening to port ${PORT}..`);
 });
