@@ -8,7 +8,7 @@ This backend handles authentication, application management, security middleware
 
 Frontend:
 
-https://jobtrackly.netlify.app
+https://jobtrackly.app
 
 Backend API:
 
